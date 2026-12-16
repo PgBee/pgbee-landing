@@ -11,8 +11,16 @@ import AnimatedButton from './AnimatedButton';
 
 const Footer = () => {
   return (
-    <footer className="mt-32 border-t border-gray-200 bg-gradient-to-br from-gray-50 to-gray-100 pt-20 pb-8">
-      <div className="mx-auto max-w-[1900px] px-6 lg:px-12">
+    <footer className="relative mt-32 overflow-hidden border-t border-gray-200 bg-gradient-to-br from-gray-50 to-gray-100 pt-20 pb-8">
+      <Image
+        src="/logo-icon.svg"
+        alt=""
+        aria-hidden="true"
+        width={238}
+        height={225}
+        className="pointer-events-none absolute -right-16 -bottom-16 h-72 w-auto -rotate-12 opacity-[0.07] select-none"
+      />
+      <div className="relative z-10 mx-auto max-w-[1900px] px-6 lg:px-12">
         <div className="mb-12 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Section */}
           <div className="space-y-6">
@@ -25,9 +33,9 @@ const Footer = () => {
                 className="h-auto w-[120px]"
               />
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-gray-600">
+            {/* <p className="max-w-xs text-sm leading-relaxed text-gray-600">
               Find your perfect stay with verified PGs, hostels, and rooms near your college.
-            </p>
+            </p> */}
             <div className="flex gap-4">
               <motion.a
                 href="https://twitter.com/pgbee_in"
@@ -70,29 +78,29 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h3 className="mb-5 text-lg font-bold text-gray-800">Quick Links</h3>
+            <h3 className="text-card-title mb-5 font-bold text-gray-800">Quick Links</h3>
             <div className="space-y-3">
               <Link
                 href="/#about"
-                className="block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
+                className="text-body block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
               >
                 About Us
               </Link>
               <Link
                 href="/#work"
-                className="block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
+                className="text-body block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
               >
                 How it Works
               </Link>
               <Link
                 href="/#contact"
-                className="block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
+                className="text-body block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
               >
                 Contact
               </Link>
               <Link
                 href="/#faq"
-                className="block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
+                className="text-body block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
               >
                 FAQs
               </Link>
@@ -100,7 +108,7 @@ const Footer = () => {
                 href="https://app.pgbee.co.in/search"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
+                className="text-body block text-gray-600 transition-all duration-200 hover:translate-x-1 hover:text-yellow-500"
               >
                 Search Properties
               </a>
@@ -109,23 +117,23 @@ const Footer = () => {
 
           {/* Legal */}
           <div>
-            <h3 className="mb-5 text-lg font-bold text-gray-800">Legal</h3>
+            <h3 className="text-card-title mb-5 font-bold text-gray-800">Legal</h3>
             <div className="space-y-3">
               <Link
                 href="/terms"
-                className="block text-gray-600 transition-colors duration-200 hover:text-yellow-500"
+                className="text-body block text-gray-600 transition-colors duration-200 hover:text-yellow-500"
               >
                 Terms & Conditions
               </Link>
               <Link
                 href="/privacy"
-                className="block text-gray-600 transition-colors duration-200 hover:text-yellow-500"
+                className="text-body block text-gray-600 transition-colors duration-200 hover:text-yellow-500"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/refund-policy"
-                className="block text-gray-600 transition-colors duration-200 hover:text-yellow-500"
+                className="text-body block text-gray-600 transition-colors duration-200 hover:text-yellow-500"
               >
                 Refund Policy
               </Link>
@@ -133,9 +141,9 @@ const Footer = () => {
           </div>
 
           {/* Contact */}
-          <div>
-            <h3 className="mb-5 text-lg font-bold text-gray-800">Get in Touch</h3>
-            <div className="space-y-3 text-sm text-gray-600">
+          {/* <div>
+            <h3 className="text-card-title mb-5 font-bold text-gray-800">Get in Touch</h3>
+            <div className="text-body space-y-3 text-gray-600">
               <p>Have questions? We&apos;re here to help!</p>
               <a
                 href="mailto:pgbee.company@gmail.com"
@@ -149,14 +157,13 @@ const Footer = () => {
                 className="mt-4 inline-block cursor-pointer rounded-full bg-yellow-400 px-6 py-2.5 font-semibold text-black shadow-md hover:bg-yellow-300"
               />
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* Bottom Bar */}
         <div className="mt-8 border-t border-gray-200 pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 text-sm text-gray-600 md:flex-row">
+          <div className="flex flex-col items-center justify-between text-meta gap-4 text-gray-600 md:flex-row">
             <p>&copy; {new Date().getFullYear()} PgBee. All rights reserved.</p>
-            <p>Made with ❤️ for students</p>
           </div>
         </div>
       </div>

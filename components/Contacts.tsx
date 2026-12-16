@@ -19,7 +19,7 @@ const Contact = () => {
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 text-center sm:mb-12">
           <h2 className="section-title mb-3 sm:mb-4">Have Questions In Mind?</h2>
-          <p className="text-base text-gray-600 sm:text-lg">
+          <p className="section-description">
             Let us help you find your perfect stay
           </p>
         </div>
@@ -36,11 +36,11 @@ const Contact = () => {
               value={visitorEmail}
               onChange={(event) => setVisitorEmail(event.target.value)}
               placeholder="yourmail@gmail.com"
-              className="h-12 w-full rounded-full border border-gray-200 px-5 text-sm text-gray-700 transition-all duration-200 outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-100 sm:h-14 sm:flex-1 sm:px-6 sm:text-base"
+              className="h-12 w-full rounded-full border border-gray-200 px-5 text-body text-gray-700 transition-all duration-200 outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-100 sm:h-14 sm:flex-1 sm:px-6"
             />
             <button
               type="submit"
-              className="flex w-full cursor-pointer items-center justify-center rounded-full bg-yellow-400 px-8 py-3.5 text-sm font-bold text-black no-underline transition-all duration-300 hover:bg-yellow-300 hover:shadow-lg sm:w-auto sm:px-10 sm:py-4 sm:text-base"
+              className="flex w-full cursor-pointer items-center justify-center rounded-full bg-yellow-400 px-8 py-3.5 text-button font-bold text-black no-underline transition-all duration-300 hover:bg-yellow-300 hover:shadow-lg sm:w-auto sm:px-10 sm:py-4"
             >
               Send Enquiry
             </button>
@@ -48,10 +48,10 @@ const Contact = () => {
         </div>
 
         <div className="mt-8 text-center sm:mt-12">
-          <p className="mb-4 text-xs text-gray-500 sm:text-sm">Or reach us directly at</p>
+          <p className="text-meta mb-4 text-gray-500">Or reach us directly at</p>
           <a
             href={`mailto:${email}`}
-            className="text-sm font-semibold text-yellow-600 transition-colors duration-200 hover:text-yellow-700 sm:text-base"
+            className="text-body font-semibold text-yellow-600 transition-colors duration-200 hover:text-yellow-700"
           >
             {email}
           </a>

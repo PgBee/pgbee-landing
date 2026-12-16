@@ -64,10 +64,14 @@ const PlayStore = () => {
           style={{ y: beeY, x: beeX }}
           className="pointer-events-none absolute top-1/3 right-1/3 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 blur-sm"
         >
-          {/* Stylized bee wings effect / icon background */}
-          <svg className="h-8 w-8 text-yellow-900/15" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2a4 4 0 0 0-4 4c0 .88.29 1.7.77 2.36l-2.13 2.13c-.39-.12-.8-.19-1.23-.19a4 4 0 1 0 3.32 6.24l2.13-2.13c.66.48 1.48.77 2.36.77a4 4 0 0 0 4-4c0-.88-.29-1.7-.77-2.36l2.13-2.13c.39.12.8.19 1.23.19a4 4 0 1 0-3.32-6.24l-2.13 2.13A3.94 3.94 0 0 0 12 2zm-1 5a1 1 0 1 1 2 0 1 1 0 0 1-2 0zm-5 5c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm6 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm5-1c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1z" />
-          </svg>
+          <Image
+            src="/logo-icon.svg"
+            alt=""
+            aria-hidden="true"
+            width={238}
+            height={225}
+            className="h-10 w-auto opacity-20"
+          />
         </motion.div>
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -87,12 +91,12 @@ const PlayStore = () => {
                 <span className="text-sm font-semibold text-gray-900">Now Available</span>
               </div> */}
 
-              <h2 className="text-3xl leading-tight font-extrabold text-gray-900 sm:text-4xl md:text-5xl">
+              <h2 className="section-title leading-tight text-gray-900">
                 We are on
                 <br className="sm:hidden" /> Google Play Store
               </h2>
 
-              <p className="mx-auto max-w-2xl text-base leading-relaxed text-gray-800/80 sm:text-lg lg:mx-0">
+              <p className="section-description mx-auto max-w-2xl leading-relaxed text-gray-800/80 lg:mx-0">
                 Download the PgBee app now and find verified PGs, hostels, and rooms near your
                 college — all in one place.
               </p>
@@ -113,10 +117,10 @@ const PlayStore = () => {
                     <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zM14.499 12.693l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.807 1.626a1 1 0 010 1.732l-2.807 1.626L15.206 12l2.492-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z" />
                   </svg>
                   <div className="text-left">
-                    <span className="block text-[10px] leading-none text-gray-300 sm:text-xs">
+                    <span className="text-label block leading-none text-gray-300">
                       GET IT ON
                     </span>
-                    <span className="text-base leading-tight font-bold sm:text-lg">
+                    <span className="text-button leading-tight font-bold">
                       Google Play
                     </span>
                   </div>

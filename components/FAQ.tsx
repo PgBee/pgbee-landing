@@ -36,7 +36,7 @@ const FAQ = () => (
       <div className="space-y-3">
         {questions.map((item) => (
           <details key={item.question} className="surface-card group px-5 sm:px-6">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left font-bold text-gray-800 focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:outline-none">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-lead font-bold text-gray-800 focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:outline-none">
               {item.question}
               <span
                 className="text-2xl text-yellow-500 transition-transform group-open:rotate-45"
@@ -45,7 +45,7 @@ const FAQ = () => (
                 +
               </span>
             </summary>
-            <p className="pr-8 pb-5 text-sm leading-relaxed text-gray-600 sm:text-base">
+            <p className="text-body pr-8 pb-5 leading-relaxed text-gray-600">
               {item.answer}
             </p>
           </details>

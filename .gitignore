@@ -68,3 +68,9 @@ package-lock.json
 
 # Local development
 *.local
+# Raw source frames (not deployed)
+/assets-src/
+/public/sequence/
+
+# Subagent task notes
+.agents/

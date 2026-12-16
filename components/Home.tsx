@@ -27,7 +27,7 @@ const Home = () => {
                   place to live<span className="text-white">.</span>
                 </span>
               </h1>
-              <p className="max-w-xl text-base leading-relaxed text-gray-900/70 sm:text-lg lg:text-xl">
+              <p className="max-w-xl text-lead leading-relaxed text-gray-900/70">
                 Compare verified PGs, hostels and rooms near your college and choose a stay with
                 confidence.
               </p>
@@ -35,9 +35,11 @@ const Home = () => {
 
             <div className="flex max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:flex-nowrap">
               <AnimatedButton
+                enter
+                logo
                 text="Find a Stay"
                 href="https://app.pgbee.co.in/search"
-                className="w-full cursor-pointer rounded-full bg-white px-7 py-3.5 text-base font-bold text-black shadow-none hover:bg-gray-100 sm:w-auto sm:min-w-[170px] sm:px-8 sm:py-4 sm:text-lg"
+                className="w-full cursor-pointer rounded-full bg-white px-7 py-3.5 text-button font-bold text-black shadow-none hover:bg-gray-100 sm:w-auto sm:min-w-[170px] sm:px-8 sm:py-4"
                 icon={
                   <svg
                     className="h-6 w-6 text-black"
@@ -56,10 +58,13 @@ const Home = () => {
                 }
               />
               <AnimatedButton
+                enter
+                logo
+                enterColor="#000"
+                enterTextColor="#fff"
                 text="List Your Property"
                 href="https://owners.pgbee.co.in"
-                target="_blank"
-                className="w-full cursor-pointer rounded-full border border-gray-900/35 bg-transparent px-7 py-3.5 text-base font-bold text-gray-900 transition-opacity hover:bg-gray-900 hover:text-white sm:w-auto sm:min-w-[190px] sm:px-8 sm:py-4 sm:text-lg"
+                className="w-full cursor-pointer rounded-full bg-black px-7 py-3.5 text-button font-bold text-white transition-opacity hover:bg-gray-900 sm:w-auto sm:min-w-[190px] sm:px-8 sm:py-4"
               />
             </div>
 
@@ -67,18 +72,18 @@ const Home = () => {
             {/* Product benefits */}
             <div className="grid grid-cols-2 gap-4 pt-4 sm:gap-6 sm:pt-8 lg:gap-8">
               <div className="text-center lg:text-left">
-                <p className="text-2xl font-black text-gray-900 sm:text-4xl">
+                <p className="text-stat font-black text-gray-900">
                   <span>Verified</span>
                 </p>
-                <p className="mt-1 text-xs font-semibold tracking-wider text-gray-500 uppercase sm:text-sm">
+                <p className="mt-1 text-meta font-semibold tracking-wider text-gray-500 uppercase">
                   Property information
                 </p>
               </div>
               <div className="text-center lg:text-left">
-                <p className="text-2xl font-black text-gray-900 sm:text-4xl">
+                <p className="text-stat font-black text-gray-900">
                   <span>Easy</span>
                 </p>
-                <p className="mt-1 text-xs font-semibold tracking-wider text-gray-500 uppercase sm:text-sm">
+                <p className="mt-1 text-meta font-semibold tracking-wider text-gray-500 uppercase">
                   Search and compare
                 </p>
               </div>

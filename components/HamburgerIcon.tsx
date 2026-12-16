@@ -26,12 +26,15 @@ const StyledButton = styled.button<{ $isOpen: boolean }>`
   display: flex;
   flex-direction: column;
   justify-content: space-around;
-  width: 24px;
-  height: 24px;
+  /* 44px tap target around the 24px icon; negative margin keeps the bars aligned to the edge. */
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0;
+  padding: 10px;
+  touch-action: manipulation;
   z-index: 10;
   outline: none;
 

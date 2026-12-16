@@ -54,10 +54,10 @@ const BeePath = () => (
     </svg>
 
     <div className="checkpoint checkpoint-discover absolute top-[45%] left-[18%] flex -translate-x-1/2 flex-col items-center gap-2">
-      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gray-900/20 bg-white text-[10px] font-bold text-gray-900">
+      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gray-900/20 bg-white text-label font-bold text-gray-900">
         01
       </span>
-      <span className="text-[9px] font-bold tracking-[0.16em] text-gray-900/55 uppercase sm:text-[10px]">
+      <span className="text-label font-bold tracking-[0.16em] text-gray-900/55 uppercase">
         Discover
       </span>
     </div>
@@ -73,16 +73,16 @@ const BeePath = () => (
           <path d="M12 3a4 4 0 0 0-3.82 2.8A4.5 4.5 0 0 0 4 10.25c0 1.78 1.04 3.32 2.54 4.05A4.5 4.5 0 0 0 11 19h2a4.5 4.5 0 0 0 4.46-4.7A4.5 4.5 0 0 0 20 10.25a4.5 4.5 0 0 0-4.18-4.45A4 4 0 0 0 12 3Zm-2 5h4v2h-4V8Zm0 4h4v2h-4v-2Z" />
         </svg>
       </div>
-      <span className="text-[9px] font-bold tracking-[0.16em] text-gray-900/55 uppercase sm:text-[10px]">
+      <span className="text-label font-bold tracking-[0.16em] text-gray-900/55 uppercase">
         Compare
       </span>
     </div>
 
     <div className="checkpoint checkpoint-move-in absolute top-[28%] left-[82%] flex -translate-x-1/2 flex-col items-center gap-2">
-      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gray-900/20 bg-white text-[10px] font-bold text-gray-900">
+      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gray-900/20 bg-white text-label font-bold text-gray-900">
         03
       </span>
-      <span className="text-[9px] font-bold tracking-[0.16em] text-gray-900/55 uppercase sm:text-[10px]">
+      <span className="text-label font-bold tracking-[0.16em] text-gray-900/55 uppercase">
         Move in
       </span>
     </div>
