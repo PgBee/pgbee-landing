@@ -110,7 +110,7 @@ const About = () => {
             enterTextColor="#fff"
             text="List Your Property"
             href="https://owners.pgbee.co.in"
-            className="w-full shrink-0 rounded-full bg-yellow-400 px-6 py-3 text-button font-bold text-gray-900 shadow-md hover:bg-yellow-300 sm:w-auto sm:px-8 sm:py-3.5"
+            className="text-button w-full shrink-0 rounded-full bg-yellow-400 px-6 py-3 font-bold text-gray-900 shadow-md hover:bg-yellow-300 sm:w-auto sm:px-8 sm:py-3.5"
           />
         </div>
       </div>

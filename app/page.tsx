@@ -10,7 +10,7 @@ import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import FAQ from '@/components/FAQ';
 import ConversionCTA from '@/components/ConversionCTA';
-import BeePath from '@/components/BeePath';
+// import BeePath from '@/components/BeePath'
 // import BeeSupport from '@/components/BeeSupport'
 
 const faqQuestions = [

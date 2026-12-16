@@ -197,6 +197,7 @@ const ScrollStack = ({
           }
     );
     lenis.on('scroll', handleScroll);
+    const lastTransforms = lastTransformsRef.current;
     const raf = (time) => {
       lenis.raf(time);
       animationFrameRef.current = requestAnimationFrame(raf);
@@ -210,7 +211,7 @@ const ScrollStack = ({
       lenis.destroy();
       lenisRef.current = null;
       cardsRef.current = [];
-      lastTransformsRef.current.clear();
+      lastTransforms.clear();
       stackCompletedRef.current = false;
     };
   }, [handleScroll, itemDistance, updateCardTransforms, useWindowScroll]);

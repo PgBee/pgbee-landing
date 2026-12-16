@@ -54,7 +54,7 @@ const BeePath = () => (
     </svg>
 
     <div className="checkpoint checkpoint-discover absolute top-[45%] left-[18%] flex -translate-x-1/2 flex-col items-center gap-2">
-      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gray-900/20 bg-white text-label font-bold text-gray-900">
+      <span className="text-label flex h-6 w-6 items-center justify-center rounded-full border border-gray-900/20 bg-white font-bold text-gray-900">
         01
       </span>
       <span className="text-label font-bold tracking-[0.16em] text-gray-900/55 uppercase">
@@ -79,7 +79,7 @@ const BeePath = () => (
     </div>
 
     <div className="checkpoint checkpoint-move-in absolute top-[28%] left-[82%] flex -translate-x-1/2 flex-col items-center gap-2">
-      <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gray-900/20 bg-white text-label font-bold text-gray-900">
+      <span className="text-label flex h-6 w-6 items-center justify-center rounded-full border border-gray-900/20 bg-white font-bold text-gray-900">
         03
       </span>
       <span className="text-label font-bold tracking-[0.16em] text-gray-900/55 uppercase">

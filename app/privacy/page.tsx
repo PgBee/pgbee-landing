@@ -131,7 +131,9 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="text-card-title mb-4 font-bold text-gray-800">Data Deletion and Retention</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">
+                Data Deletion and Retention
+              </h2>
               <p>
                 You have an option to delete your account by visiting your profile and settings on
                 our Platform, this action would result in you losing all information related to your
