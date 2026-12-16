@@ -161,7 +161,9 @@ const useIsMobile = () =>
 
 const Header = () => (
   <div className="mb-8 text-center sm:mb-10">
-    <h2 className="section-title mb-4 sm:mb-6">Simple Steps to Your Perfect Stay</h2>
+    <h2 className="section-title font-unbounded-display mb-4 sm:mb-6">
+      Simple Steps to Your Perfect Stay
+    </h2>
     <p className="section-description mx-auto max-w-3xl">
       Browse verified listings, compare rooms and prices, then contact or book your preferred stay
       through PgBee.
@@ -293,7 +295,7 @@ const MorphText = ({ index, compact = false }: { index: number; compact?: boolea
     >
       <h3
         aria-hidden
-        className={`m-0 flex leading-[0.85] font-black tracking-tight text-black uppercase ${
+        className={`font-unbounded-display m-0 flex leading-[0.85] font-black tracking-tight text-black uppercase ${
           compact
             ? '[--word:clamp(2.5rem,13vw,4rem)]'
             : '[--word:clamp(40px,14vw,64px)] sm:[--word:calc(var(--u)*9.5)]'
@@ -432,10 +434,10 @@ const Pinned = ({ cal, mobile }: { cal: Calibration; mobile: boolean }) => {
                   className="absolute inset-x-5 text-center"
                   style={{ opacity: headOpacity, y: headY }}
                 >
-                  <h2 className="section-title m-0 text-black">
+                  <h2 className="section-title font-unbounded-display m-0 text-black">
                     Simple Steps to Your Perfect Stay
                   </h2>
-                  <p className="section-description mt-2 leading-snug text-[#6a6a6a]">
+                  <p className="section-description mt-2 leading-snug text-[#6ast6a6a]">
                     Browse verified listings, compare rooms and prices, then contact or book your
                     preferred stay through PgBee.
                   </p>

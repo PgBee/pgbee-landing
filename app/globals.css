@@ -14,6 +14,7 @@
   --color-yellow-950: #262100;
 
   --color-primary: #ffe536;
+  --font-unbounded-display: 'Unbounded', 'Red Hat Display', sans-serif;
 }
 
 /* Type scale: see docs/typography.md. `static` keeps every token in the CSS output
