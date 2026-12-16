@@ -103,13 +103,6 @@ export default function InitialLoader({ children }: { children: React.ReactNode 
             aria-live="polite"
             aria-label="Loading website"
           >
-            <div className="mb-8 flex items-center gap-3">
-              <img src="/pgbee-icon.png" alt="" className="h-10 w-10 object-contain" />
-              <span className="heading-font text-2xl font-black tracking-tight text-gray-900">
-                PgBee
-              </span>
-            </div>
-
             <div className="w-[min(280px,72vw)]">
               <div className="h-1.5 overflow-hidden rounded-full bg-black/10">
                 <motion.div
@@ -118,10 +111,6 @@ export default function InitialLoader({ children }: { children: React.ReactNode 
                   animate={{ width: `${percent}%` }}
                   transition={{ ease: 'easeOut', duration: 0.2 }}
                 />
-              </div>
-              <div className="mt-3 flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] text-black/45 uppercase">
-                <span>Loading</span>
-                <span className="tabular-nums">{percent}%</span>
               </div>
             </div>
           </motion.div>
