@@ -37,10 +37,10 @@ const About = () => {
                 />
               </svg>
             </div>
-            <h3 className="mb-2 text-lg font-bold text-gray-800 sm:mb-3 sm:text-xl">
+            <h3 className="text-card-title mb-2 font-bold text-gray-800 sm:mb-3">
               Verified Properties
             </h3>
-            <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
+            <p className="text-body leading-relaxed text-gray-600">
               Review property details, amenities, pricing, and availability in one place.
             </p>
           </div>
@@ -61,10 +61,10 @@ const About = () => {
                 />
               </svg>
             </div>
-            <h3 className="mb-2 text-lg font-bold text-gray-800 sm:mb-3 sm:text-xl">
+            <h3 className="text-card-title mb-2 font-bold text-gray-800 sm:mb-3">
               Choose with clarity
             </h3>
-            <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
+            <p className="text-body leading-relaxed text-gray-600">
               Compare rooms and choose the option that fits your plans.
             </p>
           </div>
@@ -85,10 +85,10 @@ const About = () => {
                 />
               </svg>
             </div>
-            <h3 className="mb-2 text-lg font-bold text-gray-800 sm:mb-3 sm:text-xl">
+            <h3 className="text-card-title mb-2 font-bold text-gray-800 sm:mb-3">
               Built for students
             </h3>
-            <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
+            <p className="text-body leading-relaxed text-gray-600">
               Find stays near your college and make a confident next step.
             </p>
           </div>
@@ -96,18 +96,21 @@ const About = () => {
 
         <div className="mt-10 flex flex-col gap-5 rounded-2xl bg-gray-900 p-6 sm:mt-14 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <h3 className="text-xl font-bold text-white sm:text-2xl">
+            <h3 className="text-card-title font-bold text-white">
               Bring your rooms to the right students.
             </h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/65">
+            <p className="text-body mt-2 max-w-2xl leading-relaxed text-white/65">
               List your property, manage availability, and connect with students looking for a stay.
             </p>
           </div>
           <AnimatedButton
+            enter
+            logo
+            enterColor="#000"
+            enterTextColor="#fff"
             text="List Your Property"
             href="https://owners.pgbee.co.in"
-            target="_blank"
-            className="w-full shrink-0 rounded-full bg-yellow-400 px-6 py-3 font-bold text-gray-900 shadow-md hover:bg-yellow-300 sm:w-auto"
+            className="w-full shrink-0 rounded-full bg-yellow-400 px-6 py-3 text-button font-bold text-gray-900 shadow-md hover:bg-yellow-300 sm:w-auto sm:px-8 sm:py-3.5"
           />
         </div>
       </div>

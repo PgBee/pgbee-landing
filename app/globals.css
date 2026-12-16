@@ -16,6 +16,20 @@
   --color-primary: #ffe536;
 }
 
+/* Type scale: see docs/typography.md. `static` keeps every token in the CSS output
+   so the shared classes below can read them with var(), used or not as utilities. */
+@theme static {
+  --text-display: clamp(2.75rem, 7vw, 6.75rem);
+  --text-title: clamp(1.5rem, 3vw, 3rem);
+  --text-card-title: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-stat: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-lead: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --text-button: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-body: clamp(0.875rem, 0.85rem + 0.15vw, 1rem);
+  --text-meta: clamp(0.8125rem, 0.78rem + 0.1vw, 0.875rem);
+  --text-label: 0.6875rem;
+}
+
 /* Global Reset & Base Styles */
 * {
   box-sizing: border-box;
@@ -25,6 +39,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Proximity only: the how-it-works holds in Work.tsx are the sole snap targets */
+  scroll-snap-type: y proximity;
 }
 
 body {
@@ -47,10 +63,13 @@ h4,
   letter-spacing: -0.025em;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
+/* Layered so Tailwind utilities (h-*, w-*) can override; unlayered rules beat all layers in v4 */
+@layer base {
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
 }
 
 /* Ensure anchored targets account for sticky headers by offsetting scroll position */
@@ -214,75 +233,16 @@ img {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image:
-    linear-gradient(
-      30deg,
-      rgb(17 24 39 / 0.08) 12%,
-      transparent 12.5%,
-      transparent 87%,
-      rgb(17 24 39 / 0.08) 87.5%,
-      rgb(17 24 39 / 0.08)
-    ),
-    linear-gradient(
-      150deg,
-      rgb(17 24 39 / 0.08) 12%,
-      transparent 12.5%,
-      transparent 87%,
-      rgb(17 24 39 / 0.08) 87.5%,
-      rgb(17 24 39 / 0.08)
-    ),
-    linear-gradient(
-      30deg,
-      rgb(17 24 39 / 0.08) 12%,
-      transparent 12.5%,
-      transparent 87%,
-      rgb(17 24 39 / 0.08) 87.5%,
-      rgb(17 24 39 / 0.08)
-    ),
-    linear-gradient(
-      150deg,
-      rgb(17 24 39 / 0.08) 12%,
-      transparent 12.5%,
-      transparent 87%,
-      rgb(17 24 39 / 0.08) 87.5%,
-      rgb(17 24 39 / 0.08)
-    ),
-    linear-gradient(
-      60deg,
-      rgb(17 24 39 / 0.08) 25%,
-      transparent 25.5%,
-      transparent 75%,
-      rgb(17 24 39 / 0.08) 75%
-    );
-  background-position:
-    0 0,
-    0 0,
-    40px 70px,
-    40px 70px,
-    0 0;
-  background-size: 80px 140px;
+  /* KNOB 1: --hero-pattern-cell is the spacing between icons (one cell).
+     KNOB 2: icon size inside a cell lives in public/logo-pattern.svg (ICON_SIZE).
+     The tile holds 2x2 cells, so background-size is twice the cell. */
+  --hero-pattern-cell: 50px;
+  background-image: url('/logo-icon.svg');
+  background-repeat: repeat;
+  background-size: calc(var(--hero-pattern-cell) * 2) calc(var(--hero-pattern-cell) * 2);
   content: '';
-  opacity: 0.2;
+  opacity: 0.02;
   mask-image: linear-gradient(to bottom, black, transparent 90%);
-}
-
-.hero-shell::after {
-  position: absolute;
-  top: 12%;
-  right: 8%;
-  z-index: -1;
-  width: 32rem;
-  height: 32rem;
-  background: rgb(255 255 255 / 0.08);
-  clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%);
-  content: '';
-}
-
-.display-title {
-  font-size: clamp(2.75rem, 7vw, 6.75rem);
-  font-weight: 800;
-  letter-spacing: -0.07em;
-  line-height: 0.98;
 }
 
 .editorial-rule {
@@ -476,17 +436,36 @@ img {
   }
 }
 
-.section-title {
-  color: #1f2937;
-  font-size: clamp(1.5rem, 3vw, 3rem);
-  font-weight: 800;
-  line-height: 1.15;
+/* Shared type classes. Layered so utilities (text-white, mb-4, ...) can override them;
+   unlayered element/class rules would beat every Tailwind v4 utility. */
+@layer components {
+  .display-title {
+    font-size: var(--text-display);
+    font-weight: 800;
+    letter-spacing: -0.07em;
+    line-height: 0.98;
+  }
+
+  .section-title {
+    color: #1f2937;
+    font-size: var(--text-title);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .section-description {
+    color: #4b5563;
+    font-size: var(--text-lead);
+    line-height: 1.625;
+  }
 }
 
-.section-description {
-  color: #4b5563;
-  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
-  line-height: 1.625;
+/* Hover timing, tune here. Navbar.tsx mirrors these values. */
+:root {
+  --hover-delay: 150ms;
+  --hover-in-duration: 700ms;
+  --hover-out-duration: 400ms;
+  --hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .surface-card {
@@ -495,11 +474,14 @@ img {
   background: #fff;
   box-shadow: 0 1px 0 rgb(17 24 39 / 0.08);
   transition:
-    box-shadow 300ms ease,
-    border-color 300ms ease;
+    box-shadow var(--hover-out-duration) var(--hover-ease),
+    border-color var(--hover-out-duration) var(--hover-ease);
 }
 
 .surface-card:hover {
+  transition:
+    box-shadow var(--hover-in-duration) var(--hover-ease) var(--hover-delay),
+    border-color var(--hover-in-duration) var(--hover-ease) var(--hover-delay);
   border-color: rgb(17 24 39 / 0.18);
   box-shadow: 0 10px 24px -12px rgb(17 24 39 / 0.24);
 }
@@ -579,7 +561,7 @@ img {
   animation:
     fade-right 2s,
     float 3s ease-in-out infinite;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all var(--hover-out-duration) var(--hover-ease);
   overflow: hidden;
   min-width: 60px;
   min-height: 60px;
@@ -589,6 +571,7 @@ img {
 }
 
 .fixed-component:hover {
+  transition: all var(--hover-in-duration) var(--hover-ease) var(--hover-delay);
   background: linear-gradient(135deg, #128c7e 0%, #075e54 100%);
   transform: translateY(-5px) scale(1.05);
   box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
@@ -650,5 +633,19 @@ img {
     100% {
       transform: scale(1.1);
     }
+  }
+}
+
+/* Smooth, slightly delayed hover for Tailwind hover: utilities. The delay sits on :hover only, so leaving is prompt. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [class*='hover:'] {
+    transition-property: color, background-color, border-color, box-shadow, translate, scale;
+    transition-duration: var(--hover-out-duration);
+    transition-timing-function: var(--hover-ease);
+  }
+
+  [class*='hover:']:hover {
+    transition-duration: var(--hover-in-duration);
+    transition-delay: var(--hover-delay);
   }
 }

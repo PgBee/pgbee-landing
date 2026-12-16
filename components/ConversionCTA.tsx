@@ -51,28 +51,43 @@ const ConversionCTA = () => {
           variants={{ hidden: { opacity: 0, x: -35 }, visible: { opacity: 1, x: 0 } }}
           transition={{ duration: 0.55, ease: 'easeOut' }}
         >
+          <span
+            className="pointer-events-none absolute inset-0 -z-0 overflow-hidden rounded-[inherit]"
+            aria-hidden="true"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo-icon.svg"
+              alt=""
+              className="absolute -right-12 -bottom-12 h-64 w-auto -rotate-12 opacity-[0.06] select-none lg:h-80"
+            />
+          </span>
           <span className="ticket-corner-hole ticket-corner-hole-tl" aria-hidden="true" />
           <span className="ticket-corner-hole ticket-corner-hole-tr" aria-hidden="true" />
           <span className="ticket-corner-hole ticket-corner-hole-bl" aria-hidden="true" />
           <span className="ticket-corner-hole ticket-corner-hole-br" aria-hidden="true" />
-          <h2 className="max-w-3xl text-3xl leading-tight font-bold text-white sm:text-4xl lg:text-5xl">
+          <h2 className="section-title max-w-3xl leading-tight text-white">
             Make the search for your stay simpler.
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/65 sm:text-lg">
+          <p className="section-description mt-5 max-w-2xl leading-relaxed text-white/65">
             Browse the app, compare the details that matter, and choose a room that fits your plans.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <AnimatedButton
+              enter
+              logo
               text="Find a Stay"
               href="https://app.pgbee.co.in/search"
-              target="_blank"
-              className="w-full rounded-full border border-white/30 bg-white px-7 py-3.5 font-bold text-gray-900 hover:bg-yellow-300 sm:w-auto"
+              className="w-full rounded-full border border-white/30 bg-white px-7 py-3.5 text-button font-bold text-gray-900 hover:bg-yellow-300 sm:w-auto sm:min-w-[170px] sm:px-8 sm:py-4"
             />
             <AnimatedButton
+              enter
+              logo
+              enterColor="#000"
+              enterTextColor="#fff"
               text="List Your Property"
               href="https://owners.pgbee.co.in"
-              target="_blank"
-              className="w-full rounded-full border border-white/30 bg-transparent px-7 py-3.5 font-bold text-white hover:bg-white/10 sm:w-auto"
+              className="w-full rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-button font-bold text-white hover:bg-white/10 sm:w-auto sm:min-w-[190px] sm:px-8 sm:py-4"
             />
           </div>
         </motion.div>
@@ -87,10 +102,10 @@ const ConversionCTA = () => {
           <span className="ticket-corner-hole ticket-corner-hole-tr" aria-hidden="true" />
           <span className="ticket-corner-hole ticket-corner-hole-bl" aria-hidden="true" />
           <span className="ticket-corner-hole ticket-corner-hole-br" aria-hidden="true" />
-          <h3 className="text-2xl leading-tight font-bold text-gray-900">
+          <h3 className="text-card-title leading-tight font-bold text-gray-900">
             Talk to the PgBee team.
           </h3>
-          <p className="mt-3 text-sm leading-relaxed text-gray-900/65">
+          <p className="text-body mt-5 leading-relaxed text-gray-900/65">
             Questions about a listing, booking, or getting started as an owner?
           </p>
           <a
@@ -99,6 +114,13 @@ const ConversionCTA = () => {
           >
             pgbee.company@gmail.com
           </a>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo-icon.svg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute right-7 bottom-7 h-12 w-auto opacity-15 select-none sm:right-10 sm:bottom-10 sm:h-16 lg:right-14 lg:bottom-14 lg:h-20"
+          />
         </motion.div>
       </motion.div>
     </motion.section>

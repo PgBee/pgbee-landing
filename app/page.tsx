@@ -100,7 +100,7 @@ export default function Page() {
       <div id="about">
         <About />
       </div>
-      <BeePath />
+      {/* <BeePath /> */}
       <div id="work">
         <Work />
       </div>

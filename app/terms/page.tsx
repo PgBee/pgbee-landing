@@ -57,11 +57,11 @@ export default function TermsPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-10 lg:p-14">
             <h1 className="section-title mb-4">Terms &amp; Conditions</h1>
-            <p className="mb-10 text-sm text-gray-500">Last updated: July 2026</p>
-            <div className="space-y-8 text-sm leading-7 text-gray-600 sm:text-base">
+            <p className="text-meta mb-10 text-gray-500">Last updated: July 2026</p>
+            <div className="text-body space-y-8 leading-7 text-gray-600">
               {sections.map(([title, content]) => (
                 <section key={title}>
-                  <h2 className="mb-2 text-lg font-bold text-gray-900 sm:text-xl">{title}</h2>
+                  <h2 className="text-card-title mb-2 font-bold text-gray-900">{title}</h2>
                   <p>{content}</p>
                 </section>
               ))}

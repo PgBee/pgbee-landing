@@ -20,11 +20,11 @@ const PrivacyPolicy = () => {
       <Navbar />
       <div className="container-app py-16">
         <div className="mx-auto max-w-4xl rounded-3xl border border-gray-100 bg-white p-8 shadow-sm md:p-12">
-          <h1 className="mb-8 text-4xl font-black tracking-tight text-gray-900">Privacy Policy</h1>
+          <h1 className="section-title mb-8 tracking-tight">Privacy Policy</h1>
 
-          <div className="space-y-8 leading-relaxed text-gray-600">
+          <div className="text-body space-y-8 leading-relaxed text-gray-600">
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Introduction</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Introduction</h2>
               <p>
                 This Privacy Policy describes how PgBee and its affiliates (collectively
                 &quot;PgBee, we, our, us&quot;) collect, use, share, protect or otherwise process
@@ -43,7 +43,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Collection</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Collection</h2>
               <p>
                 We collect your personal data when you use our Platform, services or otherwise
                 interact with us during the course of our relationship and related information
@@ -74,7 +74,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Usage</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Usage</h2>
               <p>
                 We use personal data to provide the services you request. To the extent we use your
                 personal data to market to you, we will provide you the ability to opt-out of such
@@ -90,7 +90,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Sharing</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Sharing</h2>
               <p>
                 We may share your personal data internally within our group entities, our other
                 corporate entities, and affiliates to provide you access to the services and
@@ -115,7 +115,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Security Precautions</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Security Precautions</h2>
               <p>
                 To protect your personal data from unauthorised access or disclosure, loss or misuse
                 we adopt reasonable security practices and procedures. Once your information is in
@@ -131,7 +131,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Data Deletion and Retention</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Data Deletion and Retention</h2>
               <p>
                 You have an option to delete your account by visiting your profile and settings on
                 our Platform, this action would result in you losing all information related to your
@@ -148,7 +148,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Your Rights</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Your Rights</h2>
               <p>
                 You may access, rectify, and update your personal data directly through the
                 functionalities provided on the Platform.
@@ -156,7 +156,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Consent</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Consent</h2>
               <p>
                 By visiting our Platform or by providing your information, you consent to the
                 collection, use, storage, disclosure and otherwise processing of your information on
@@ -181,7 +181,7 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">
                 Changes to this Privacy Policy
               </h2>
               <p>
@@ -193,14 +193,14 @@ const PrivacyPolicy = () => {
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Grievance Officer</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Grievance Officer</h2>
               <p className="mb-2">Insert Name of the Office:</p>
               <p className="mb-2">Designation:</p>
               <p className="mb-2">Insert Name and Address of the Company:</p>
             </section>
 
             <section>
-              <h2 className="mb-4 text-2xl font-bold text-gray-800">Contact us</h2>
+              <h2 className="text-card-title mb-4 font-bold text-gray-800">Contact us</h2>
               <p>Phone: Time: Monday - Friday(9:00 - 18:00)</p>
             </section>
           </div>
