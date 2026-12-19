@@ -64,6 +64,13 @@ h4,
   letter-spacing: -0.025em;
 }
 
+/* The `*` rule above sets Red Hat Display on every element, so spans inside an Unbounded
+   heading (e.g. the per-letter spans in Work.tsx) must be told to inherit it. */
+.font-unbounded-display *,
+.heading-font * {
+  font-family: inherit;
+}
+
 /* Layered so Tailwind utilities (h-*, w-*) can override; unlayered rules beat all layers in v4 */
 @layer base {
   img {
@@ -230,7 +237,8 @@ h4,
   background: #ffe536;
 }
 
-.hero-shell::before {
+.hero-shell::before,
+.logo-pattern::before {
   position: absolute;
   inset: 0;
   z-index: -1;

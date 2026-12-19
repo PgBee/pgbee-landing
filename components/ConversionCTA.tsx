@@ -1,7 +1,14 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import {
+  cubicBezier,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import AnimatedButton from './AnimatedButton';
 
 const ConversionCTA = () => {
@@ -20,12 +27,20 @@ const ConversionCTA = () => {
     target: sectionRef,
     offset: ['start end', 'end start'],
   });
-  const leftX = useTransform(scrollYProgress, [0.35, 0.78], [0, isMobile ? 0 : -150]);
-  const rightX = useTransform(scrollYProgress, [0.35, 0.78], [0, isMobile ? 0 : 150]);
-  const leftY = useTransform(scrollYProgress, [0.35, 0.78], [0, isMobile ? -100 : 0]);
-  const rightY = useTransform(scrollYProgress, [0.35, 0.78], [0, isMobile ? 100 : 0]);
-  const leftRotate = useTransform(scrollYProgress, [0.35, 0.78], [0, isMobile ? -2 : -4]);
-  const rightRotate = useTransform(scrollYProgress, [0.35, 0.78], [0, isMobile ? 2 : 4]);
+  const reduceMotion = useReducedMotion();
+  // Spring-smoothed progress so wheel steps and trackpad jitter do not reach the transforms.
+  const progress = useSpring(scrollYProgress, { stiffness: 110, damping: 26, mass: 0.35 });
+  const split = (to: number) => (reduceMotion ? 0 : to);
+  const range = { ease: cubicBezier(0.22, 1, 0.36, 1) };
+  const leftX = useTransform(progress, [0.3, 0.75], [0, split(isMobile ? 0 : -80)], range);
+  const rightX = useTransform(progress, [0.3, 0.75], [0, split(isMobile ? 0 : 80)], range);
+  const leftY = useTransform(progress, [0.3, 0.75], [0, split(isMobile ? -90 : 0)], range);
+  const rightY = useTransform(progress, [0.3, 0.75], [0, split(isMobile ? 90 : 0)], range);
+  const leftRotate = useTransform(progress, [0.3, 0.75], [0, split(isMobile ? -1.5 : -2.5)], range);
+  const rightRotate = useTransform(progress, [0.3, 0.75], [0, split(isMobile ? 1.5 : 2.5)], range);
+  // The halves swing about the seam they tear along.
+  const leftOrigin = isMobile ? '50% 100%' : '100% 100%';
+  const rightOrigin = isMobile ? '50% 0%' : '0% 100%';
 
   return (
     <motion.section
@@ -47,7 +62,7 @@ const ConversionCTA = () => {
       <motion.div className="ticket-cta mx-auto grid max-w-7xl lg:grid-cols-[1.2fr_0.8fr]">
         <motion.div
           className="ticket-main rounded-3xl bg-gray-900 p-7 sm:p-10 lg:rounded-r-none lg:p-14"
-          style={{ x: leftX, y: leftY, rotate: leftRotate }}
+          style={{ x: leftX, y: leftY, rotate: leftRotate, transformOrigin: leftOrigin }}
           variants={{ hidden: { opacity: 0, x: -35 }, visible: { opacity: 1, x: 0 } }}
           transition={{ duration: 0.55, ease: 'easeOut' }}
         >
@@ -93,7 +108,7 @@ const ConversionCTA = () => {
 
         <motion.div
           className="ticket-owner rounded-3xl border-t border-white/10 bg-yellow-400 p-7 sm:p-10 lg:rounded-l-none lg:border-t-0 lg:border-l lg:p-14"
-          style={{ x: rightX, y: rightY, rotate: rightRotate }}
+          style={{ x: rightX, y: rightY, rotate: rightRotate, transformOrigin: rightOrigin }}
           variants={{ hidden: { opacity: 0, x: 35 }, visible: { opacity: 1, x: 0 } }}
           transition={{ duration: 0.55, ease: 'easeOut' }}
         >

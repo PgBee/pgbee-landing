@@ -38,6 +38,9 @@ const LogoIcon: React.FC<{ className?: string; style?: React.CSSProperties }> = 
   />
 );
 
+// The overlay label is laid out at this size and scaled down to match the button at the start.
+const FINAL_FONT_PX = 28;
+
 const AnimatedButton: React.FC<AnimatedButtonProps> = ({
   text,
   icon,
@@ -52,13 +55,22 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
   logo = false,
 }) => {
   const [clicked, setClicked] = useState(false);
-  const [door, setDoor] = useState<{ rect: DOMRect; bg: string; radius: string } | null>(null);
+  const [door, setDoor] = useState<{
+    inset: [number, number, number, number]; // top, right, bottom, left of the button in the viewport
+    radius: number;
+    dx: number; // button centre relative to screen centre
+    dy: number;
+    fontPx: number;
+    bg: string;
+    color: string;
+  } | null>(null);
   const [reduced, setReduced] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
   const timers = useRef<number[]>([]);
 
   const EXPAND_MS = 750;
   const HOLD_MS = 150;
+  const EXPAND_EASE = [0.55, 0, 0.1, 1] as const;
 
   const clearTimers = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -99,10 +111,17 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
     setReduced(prefersReduced);
     if (el) {
       const cs = getComputedStyle(el);
+      const r = el.getBoundingClientRect();
+      const cw = document.documentElement.clientWidth;
+      const ch = window.innerHeight;
       setDoor({
-        rect: el.getBoundingClientRect(),
+        inset: [r.top, cw - r.right, ch - r.bottom, r.left],
+        radius: Math.min(parseFloat(cs.borderTopLeftRadius) || 0, r.height / 2),
+        dx: r.left + r.width / 2 - cw / 2,
+        dy: r.top + r.height / 2 - ch / 2,
+        fontPx: parseFloat(cs.fontSize) || 16,
         bg: cs.backgroundColor,
-        radius: cs.borderTopLeftRadius || '9999px',
+        color: cs.color,
       });
     }
     setClicked(true);
@@ -197,51 +216,55 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
               <motion.div
                 key="door"
                 aria-hidden="true"
-                className="pointer-events-auto fixed z-[1400] flex flex-col items-center justify-center overflow-hidden"
+                className="pointer-events-auto fixed inset-0 z-[1400] flex items-center justify-center will-change-[clip-path]"
                 initial={{
-                  top: door.rect.top,
-                  left: door.rect.left,
-                  width: door.rect.width,
-                  height: door.rect.height,
-                  borderRadius: door.radius,
+                  clipPath: `inset(${door.inset.map((n) => `${n}px`).join(' ')} round ${door.radius}px)`,
                   backgroundColor: door.bg,
-                  opacity: 1,
                 }}
                 animate={{
-                  top: 0,
-                  left: 0,
-                  width: '100vw',
-                  height: '100dvh',
-                  borderRadius: 0,
+                  clipPath: 'inset(0px 0px 0px 0px round 0px)',
                   backgroundColor: enterColor,
                 }}
                 exit={{ opacity: 0, transition: { duration: 0.35 } }}
                 transition={
-                  reduced
-                    ? { duration: 0.15 }
-                    : { duration: EXPAND_MS / 1000, ease: [0.76, 0, 0.24, 1] }
+                  reduced ? { duration: 0.15 } : { duration: EXPAND_MS / 1000, ease: EXPAND_EASE }
                 }
               >
+                {/* The label starts exactly over the button's own label (same size, colour and
+                    position) and glides to the screen centre, so nothing jumps at click time. */}
                 <motion.div
-                  className="flex max-w-[58vw] flex-col items-center gap-[clamp(0.5rem,1.5vw,1rem)] text-center"
-                  style={{ color: enterTextColor }}
-                  initial={{ opacity: 1, scale: 1 }}
-                  animate={reduced ? { opacity: 1 } : { opacity: 1, scale: 1.6 }}
-                  transition={{ duration: EXPAND_MS / 1000, ease: [0.76, 0, 0.24, 1] }}
+                  className="relative max-w-[58vw] text-center"
+                  initial={{
+                    x: door.dx,
+                    y: door.dy,
+                    scale: door.fontPx / FINAL_FONT_PX,
+                    color: door.color,
+                  }}
+                  animate={{ x: 0, y: 0, scale: 1, color: enterTextColor }}
+                  transition={
+                    reduced
+                      ? { duration: 0.15 }
+                      : {
+                          // Wait until the reveal has grown over the label's path, then glide.
+                          delay: (EXPAND_MS * 0.2) / 1000,
+                          duration: (EXPAND_MS * 0.8) / 1000,
+                          ease: EXPAND_EASE,
+                        }
+                  }
                 >
                   {logo && (
                     <motion.span
-                      className="flex"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.25, delay: reduced ? 0 : 0.2 }}
+                      className="absolute bottom-full left-1/2 mb-[clamp(0.5rem,1.5vw,1rem)] flex -translate-x-1/2"
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: reduced ? 0 : 0.25, ease: 'easeOut' }}
                     >
                       <LogoIcon style={{ height: 'clamp(2rem, 4vw + 1rem, 3.5rem)' }} />
                     </motion.span>
                   )}
                   <span
-                    className="leading-tight font-semibold"
-                    style={{ fontSize: 'clamp(1rem, 1.2vw + 0.75rem, 1.75rem)' }}
+                    className="block leading-tight font-bold"
+                    style={{ fontSize: FINAL_FONT_PX }}
                   >
                     {text}
                   </span>
