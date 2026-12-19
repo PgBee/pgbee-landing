@@ -7,7 +7,6 @@ import { motion } from 'framer-motion';
 import { BsTwitter } from 'react-icons/bs';
 import { SiLinkedin } from 'react-icons/si';
 import { FaFacebookF, FaInstagram } from 'react-icons/fa';
-import AnimatedButton from './AnimatedButton';
 
 const Footer = () => {
   return (
@@ -162,7 +161,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="mt-8 border-t border-gray-200 pt-8">
-          <div className="flex flex-col items-center justify-between text-meta gap-4 text-gray-600 md:flex-row">
+          <div className="text-meta flex flex-col items-center justify-between gap-4 text-gray-600 md:flex-row">
             <p>&copy; {new Date().getFullYear()} PgBee. All rights reserved.</p>
           </div>
         </div>

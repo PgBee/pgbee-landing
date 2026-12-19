@@ -27,7 +27,7 @@ const Home = () => {
                   place to live<span className="text-white">.</span>
                 </span>
               </h1>
-              <p className="max-w-xl text-lead leading-relaxed text-gray-900/70">
+              <p className="text-lead max-w-xl leading-relaxed text-gray-900/70">
                 Compare verified PGs, hostels and rooms near your college and choose a stay with
                 confidence.
               </p>
@@ -39,7 +39,7 @@ const Home = () => {
                 logo
                 text="Find a Stay"
                 href="https://app.pgbee.co.in/search"
-                className="w-full cursor-pointer rounded-full bg-white px-7 py-3.5 text-button font-bold text-black shadow-none hover:bg-gray-100 sm:w-auto sm:min-w-[170px] sm:px-8 sm:py-4"
+                className="text-button w-full cursor-pointer rounded-full bg-white px-7 py-3.5 font-bold text-black shadow-none hover:bg-gray-100 sm:w-auto sm:min-w-[170px] sm:px-8 sm:py-4"
                 icon={
                   <svg
                     className="h-6 w-6 text-black"
@@ -64,7 +64,7 @@ const Home = () => {
                 enterTextColor="#fff"
                 text="List Your Property"
                 href="https://owners.pgbee.co.in"
-                className="w-full cursor-pointer rounded-full bg-black px-7 py-3.5 text-button font-bold text-white transition-opacity hover:bg-gray-900 sm:w-auto sm:min-w-[190px] sm:px-8 sm:py-4"
+                className="text-button w-full cursor-pointer rounded-full bg-black px-7 py-3.5 font-bold text-white transition-opacity hover:bg-gray-900 sm:w-auto sm:min-w-[190px] sm:px-8 sm:py-4"
               />
             </div>
 
@@ -75,7 +75,7 @@ const Home = () => {
                 <p className="text-stat font-black text-gray-900">
                   <span>Verified</span>
                 </p>
-                <p className="mt-1 text-meta font-semibold tracking-wider text-gray-500 uppercase">
+                <p className="text-meta mt-1 font-semibold tracking-wider text-gray-500 uppercase">
                   Property information
                 </p>
               </div>
@@ -83,7 +83,7 @@ const Home = () => {
                 <p className="text-stat font-black text-gray-900">
                   <span>Easy</span>
                 </p>
-                <p className="mt-1 text-meta font-semibold tracking-wider text-gray-500 uppercase">
+                <p className="text-meta mt-1 font-semibold tracking-wider text-gray-500 uppercase">
                   Search and compare
                 </p>
               </div>

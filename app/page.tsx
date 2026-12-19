@@ -10,7 +10,8 @@ import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
 import FAQ from '@/components/FAQ';
 import ConversionCTA from '@/components/ConversionCTA';
-import BeePath from '@/components/BeePath';
+import InitialLoader from '@/components/InitialLoader';
+// import BeePath from '@/components/BeePath'
 // import BeeSupport from '@/components/BeeSupport'
 
 const faqQuestions = [
@@ -88,32 +89,34 @@ const structuredData = {
 
 export default function Page() {
   return (
-    <div className="">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-      <Navbar />
-      <div id="home">
-        <Home />
+    <InitialLoader>
+      <div className="">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <Navbar />
+        <div id="home">
+          <Home />
+        </div>
+        <div id="about">
+          <About />
+        </div>
+        {/* <BeePath /> */}
+        <div id="work">
+          <Work />
+        </div>
+        <div id="testimonials">
+          <Testimonials />
+        </div>
+        <ConversionCTA />
+        <FAQ />
+        <PlayStore />
+        <div id="contact">
+          <Contacts />
+        </div>
+        <Footer />
       </div>
-      <div id="about">
-        <About />
-      </div>
-      {/* <BeePath /> */}
-      <div id="work">
-        <Work />
-      </div>
-      <div id="testimonials">
-        <Testimonials />
-      </div>
-      <ConversionCTA />
-      <FAQ />
-      <PlayStore />
-      <div id="contact">
-        <Contacts />
-      </div>
-      <Footer />
-    </div>
+    </InitialLoader>
   );
 }

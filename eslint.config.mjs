@@ -44,7 +44,6 @@ const eslintConfig = [
         ecmaFeatures: {
           jsx: true,
         },
-        project: './tsconfig.json',
       },
     },
     settings: {
@@ -72,6 +71,14 @@ const eslintConfig = [
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/consistent-type-imports': 'warn',
+    },
+  },
+  {
+    files: ['**/*.{ts,tsx}'],
+    languageOptions: {
+      parserOptions: {
+        project: './tsconfig.json',
+      },
     },
   },
 ];

@@ -6,13 +6,13 @@ import {
   AnimatePresence,
   cubicBezier,
   motion,
-  MotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from 'framer-motion';
+import type { MotionValue } from 'framer-motion';
 
 const steps = [
   {
@@ -106,10 +106,7 @@ const HOLD_EASE = cubicBezier(0, 0, 1, 1);
 const calibrate = (cfg: SequenceConfig) => {
   const { segments, holdShare, scrubVhPerFrame } = cfg;
   const from = (i: number) => (i ? segments[i - 1].to : 0);
-  const motionFrames = segments.reduce(
-    (n, s, i) => (s.motion ? n + s.to - from(i) : n),
-    0
-  );
+  const motionFrames = segments.reduce((n, s, i) => (s.motion ? n + s.to - from(i) : n), 0);
   const holdCount = segments.filter((s) => !s.motion).length;
   const motionShare = 1 - holdCount * holdShare;
   const anchorProgress: number[] = [0];
@@ -164,7 +161,9 @@ const useIsMobile = () =>
 
 const Header = () => (
   <div className="mb-8 text-center sm:mb-10">
-    <h2 className="section-title mb-4 sm:mb-6">Simple Steps to Your Perfect Stay</h2>
+    <h2 className="section-title font-unbounded-display mb-4 sm:mb-6">
+      Simple Steps to Your Perfect Stay
+    </h2>
     <p className="section-description mx-auto max-w-3xl">
       Browse verified listings, compare rooms and prices, then contact or book your preferred stay
       through PgBee.
@@ -201,7 +200,7 @@ const SequenceCanvas = ({
     }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (img) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-  }, []);
+  }, [FRAME_COUNT]);
 
   const schedule = React.useCallback(() => {
     cancelAnimationFrame(raf.current);
@@ -289,12 +288,14 @@ const MorphText = ({ index, compact = false }: { index: number; compact?: boolea
           : 'absolute bottom-0 left-0 flex w-full flex-col items-center gap-2 text-center sm:bottom-[8%] sm:left-[var(--l)] sm:w-[50%] sm:items-start sm:gap-[calc(var(--u)*1.2)] sm:text-left'
       }
       initial={compact ? undefined : ({ '--l': '4.5%' } as never)}
-      animate={compact ? undefined : ({ '--l': step.align === 'right' ? '45.5%' : '4.5%' } as never)}
+      animate={
+        compact ? undefined : ({ '--l': step.align === 'right' ? '45.5%' : '4.5%' } as never)
+      }
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
       <h3
         aria-hidden
-        className={`m-0 flex font-black uppercase leading-[0.85] tracking-tight text-black ${
+        className={`font-unbounded-display m-0 flex leading-[0.85] font-black tracking-tight text-black uppercase ${
           compact
             ? '[--word:clamp(2.5rem,13vw,4rem)]'
             : '[--word:clamp(40px,14vw,64px)] sm:[--word:calc(var(--u)*9.5)]'
@@ -313,8 +314,14 @@ const MorphText = ({ index, compact = false }: { index: number; compact?: boolea
                   key={`${ch}-${i}`}
                   className="block"
                   initial={{ y: '110%' }}
-                  animate={{ y: 0, transition: { duration: 0.5, delay: i * 0.03, ease: [0.22, 1, 0.36, 1] } }}
-                  exit={{ y: '-110%', transition: { duration: 0.3, delay: i * 0.015, ease: 'easeIn' } }}
+                  animate={{
+                    y: 0,
+                    transition: { duration: 0.5, delay: i * 0.03, ease: [0.22, 1, 0.36, 1] },
+                  }}
+                  exit={{
+                    y: '-110%',
+                    transition: { duration: 0.3, delay: i * 0.015, ease: 'easeIn' },
+                  }}
                 >
                   {ch}
                 </motion.span>
@@ -405,7 +412,7 @@ const Pinned = ({ cal, mobile }: { cal: Calibration; mobile: boolean }) => {
             style={{ top: `${(p * cal.scrubDistanceVh).toFixed(2)}vh` }}
           />
         ))}
-        <div className="sticky top-0 flex h-screen h-dvh flex-col items-center justify-center overflow-hidden">
+        <div className="sticky top-0 flex h-dvh h-screen flex-col items-center justify-center overflow-hidden">
           {mobile ? (
             <>
               {/* Square canvas pinned to the bottom. It is wider than the screen (the sequence
@@ -427,8 +434,10 @@ const Pinned = ({ cal, mobile }: { cal: Calibration; mobile: boolean }) => {
                   className="absolute inset-x-5 text-center"
                   style={{ opacity: headOpacity, y: headY }}
                 >
-                  <h2 className="section-title m-0 text-black">Simple Steps to Your Perfect Stay</h2>
-                  <p className="section-description mt-2 leading-snug text-[#6a6a6a]">
+                  <h2 className="section-title font-unbounded-display m-0 text-black">
+                    Simple Steps to Your Perfect Stay
+                  </h2>
+                  <p className="section-description mt-2 leading-snug text-[#6ast6a6a]">
                     Browse verified listings, compare rooms and prices, then contact or book your
                     preferred stay through PgBee.
                   </p>
@@ -452,7 +461,7 @@ const Pinned = ({ cal, mobile }: { cal: Calibration; mobile: boolean }) => {
               >
                 <SequenceCanvas frame={frame} enabled={near} cfg={cal} />
               </div>
-              <div className="pointer-events-none absolute left-1/2 top-1/2 aspect-video w-[min(100vw,177.78vh)] -translate-x-1/2 -translate-y-1/2 [--u:min(1vw,1.7778vh)]">
+              <div className="pointer-events-none absolute top-1/2 left-1/2 aspect-video w-[min(100vw,177.78vh)] -translate-x-1/2 -translate-y-1/2 [--u:min(1vw,1.7778vh)]">
                 <MorphText index={active} />
               </div>
             </>

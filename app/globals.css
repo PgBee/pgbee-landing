@@ -14,6 +14,7 @@
   --color-yellow-950: #262100;
 
   --color-primary: #ffe536;
+  --font-unbounded-display: 'Unbounded', 'Red Hat Display', sans-serif;
 }
 
 /* Type scale: see docs/typography.md. `static` keeps every token in the CSS output
@@ -59,7 +60,7 @@ h2,
 h3,
 h4,
 .heading-font {
-  font-family: var(--font-unbounded), 'Red Hat Display', sans-serif;
+  font-family: 'Unbounded', 'Red Hat Display', sans-serif;
   letter-spacing: -0.025em;
 }
 

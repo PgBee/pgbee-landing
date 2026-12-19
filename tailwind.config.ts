@@ -8,6 +8,9 @@ const config: Config = {
         primary: '#ffe536',
         secondary: '#6a6a6a',
       },
+      fontFamily: {
+        'unbounded-display': ['Unbounded', 'Red Hat Display', 'sans-serif'],
+      },
       spacing: {
         'safe-padding': '1rem',
       },

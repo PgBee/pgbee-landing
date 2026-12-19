@@ -165,7 +165,7 @@ const Navbar = () => {
               }}
               onMouseEnter={() => showPill(item.label)}
               onFocus={() => showPill(item.label)}
-              className="relative z-10 inline-flex min-h-11 items-center rounded-full px-3 text-body font-semibold text-gray-700 transition-colors duration-200 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900/30 xl:px-4"
+              className="text-body relative z-10 inline-flex min-h-11 items-center rounded-full px-3 font-semibold text-gray-700 transition-colors duration-200 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900/30 xl:px-4"
             >
               {item.label}
             </Link>
@@ -177,14 +177,14 @@ const Navbar = () => {
             href="https://owners.pgbee.co.in"
             enterColor="#000"
             enterTextColor="#fff"
-            className="rounded-full border border-gray-900/20 bg-transparent px-4 py-2.5 text-button font-bold text-gray-900 shadow-none transition-colors duration-300! hover:bg-gray-900 hover:text-white xl:px-6"
+            className="text-button rounded-full border border-gray-900/20 bg-transparent px-4 py-2.5 font-bold text-gray-900 shadow-none transition-colors duration-300! hover:bg-gray-900 hover:text-white xl:px-6"
           />
           <AnimatedButton
             enter
             logo
             text="Find a Stay"
             href="https://app.pgbee.co.in/search"
-            className={`rounded-full px-4 py-2.5 text-button font-bold text-gray-900 shadow-none transition-colors duration-300! xl:px-6 ${
+            className={`text-button rounded-full px-4 py-2.5 font-bold text-gray-900 shadow-none transition-colors duration-300! xl:px-6 ${
               isScrolled ? 'bg-yellow-400 hover:bg-yellow-500' : 'bg-white hover:bg-gray-100'
             }`}
           />
@@ -213,13 +213,7 @@ const Navbar = () => {
           role="presentation"
         >
           <div className="flex items-center justify-between">
-            <Image
-              src="/pgbee-icon.png"
-              alt="PgBee"
-              width={32}
-              height={32}
-              className="h-8 w-8"
-            />
+            <Image src="/pgbee-icon.png" alt="PgBee" width={32} height={32} className="h-8 w-8" />
             <button
               type="button"
               onClick={() => setOpenMenu(false)}
@@ -250,7 +244,8 @@ const Navbar = () => {
                     borderRadius: 3,
                     background: '#f6f6f6',
                     py: 1.5,
-                    transition: 'background-color var(--hover-out-duration) var(--hover-ease), transform var(--hover-out-duration) var(--hover-ease)',
+                    transition:
+                      'background-color var(--hover-out-duration) var(--hover-ease), transform var(--hover-out-duration) var(--hover-ease)',
                     '@media (hover: hover)': {
                       '&:hover': {
                         background: '#ffe536',
@@ -274,7 +269,7 @@ const Navbar = () => {
                 logo
                 text="Find a Stay"
                 href="https://app.pgbee.co.in/search"
-                className="w-full rounded-xl bg-yellow-400 py-3 text-button font-bold text-gray-900 shadow-none transition-colors duration-300 hover:bg-yellow-500"
+                className="text-button w-full rounded-xl bg-yellow-400 py-3 font-bold text-gray-900 shadow-none transition-colors duration-300 hover:bg-yellow-500"
               />
             </ListItem>
             <ListItem disablePadding sx={{ mt: 2, display: 'block' }}>
@@ -285,7 +280,7 @@ const Navbar = () => {
                 href="https://owners.pgbee.co.in"
                 enterColor="#000"
                 enterTextColor="#fff"
-                className="w-full rounded-xl bg-gray-900 py-3 text-button font-bold text-white shadow-md transition-all duration-300 hover:bg-gray-800"
+                className="text-button w-full rounded-xl bg-gray-900 py-3 font-bold text-white shadow-md transition-all duration-300 hover:bg-gray-800"
               />
             </ListItem>
           </List>

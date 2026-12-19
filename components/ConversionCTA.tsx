@@ -55,7 +55,6 @@ const ConversionCTA = () => {
             className="pointer-events-none absolute inset-0 -z-0 overflow-hidden rounded-[inherit]"
             aria-hidden="true"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-icon.svg"
               alt=""
@@ -78,7 +77,7 @@ const ConversionCTA = () => {
               logo
               text="Find a Stay"
               href="https://app.pgbee.co.in/search"
-              className="w-full rounded-full border border-white/30 bg-white px-7 py-3.5 text-button font-bold text-gray-900 hover:bg-yellow-300 sm:w-auto sm:min-w-[170px] sm:px-8 sm:py-4"
+              className="text-button w-full rounded-full border border-white/30 bg-white px-7 py-3.5 font-bold text-gray-900 hover:bg-yellow-300 sm:w-auto sm:min-w-[170px] sm:px-8 sm:py-4"
             />
             <AnimatedButton
               enter
@@ -87,7 +86,7 @@ const ConversionCTA = () => {
               enterTextColor="#fff"
               text="List Your Property"
               href="https://owners.pgbee.co.in"
-              className="w-full rounded-full border border-white/30 bg-transparent px-7 py-3.5 text-button font-bold text-white hover:bg-white/10 sm:w-auto sm:min-w-[190px] sm:px-8 sm:py-4"
+              className="text-button w-full rounded-full border border-white/30 bg-transparent px-7 py-3.5 font-bold text-white hover:bg-white/10 sm:w-auto sm:min-w-[190px] sm:px-8 sm:py-4"
             />
           </div>
         </motion.div>
@@ -114,7 +113,6 @@ const ConversionCTA = () => {
           >
             pgbee.company@gmail.com
           </a>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo-icon.svg"
             alt=""

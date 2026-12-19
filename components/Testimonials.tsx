@@ -250,11 +250,9 @@ const StarRating = () => (
 const TestimonialCard = ({ name, review }: { name: string; review: string }) => (
   <div className="w-[320px] flex-shrink-0 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-shadow duration-300 hover:shadow-lg sm:w-[360px] sm:p-6">
     <StarRating />
-    <p className="mb-4 line-clamp-4 text-body leading-relaxed text-gray-600">
-      {review}
-    </p>
+    <p className="text-body mb-4 line-clamp-4 leading-relaxed text-gray-600">{review}</p>
     <div className="flex items-center gap-3">
-      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-yellow-100 text-meta font-bold text-yellow-600">
+      <div className="text-meta flex h-9 w-9 items-center justify-center rounded-full bg-yellow-100 font-bold text-yellow-600">
         {name.charAt(0)}
       </div>
       <span className="text-body font-semibold text-gray-800">{name}</span>
