@@ -143,10 +143,10 @@ const stepFromFrame = (cal: Calibration, frame: number) => {
   return a;
 };
 
-// Phones: below Tailwind's `sm` breakpoint. Subscribed with matchMedia so a resize or
+// Phones (below Tailwind's `sm` breakpoint) and portrait tablets (under 1024px wide). Subscribed with matchMedia so a resize or
 // rotation switches the sequence without a reload; the server and first client render
 // assume desktop.
-const MOBILE_QUERY = '(max-width: 639px)';
+const MOBILE_QUERY = '(max-width: 639px), (max-width: 1023px) and (orientation: portrait)';
 const subscribeMobile = (cb: () => void) => {
   const mq = window.matchMedia(MOBILE_QUERY);
   mq.addEventListener('change', cb);
@@ -412,7 +412,7 @@ const Pinned = ({ cal, mobile }: { cal: Calibration; mobile: boolean }) => {
             style={{ top: `${(p * cal.scrubDistanceVh).toFixed(2)}vh` }}
           />
         ))}
-        <div className="sticky top-0 flex h-dvh h-screen flex-col items-center justify-center overflow-hidden">
+        <div className="logo-pattern sticky top-0 isolate flex h-dvh h-screen flex-col items-center justify-center overflow-hidden">
           {mobile ? (
             <>
               {/* Square canvas pinned to the bottom. It is wider than the screen (the sequence
